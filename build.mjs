@@ -43,6 +43,41 @@ ansi = ${JSON.stringify(ansi)}
 brights = ${JSON.stringify(brights)}
 `;
 
+const fish = `fish_color_normal ${text.primary}
+fish_color_command ${intent.success}
+fish_color_error ${intent.danger}
+fish_color_keyword ${intent.info}
+fish_color_param ${text.primary}
+fish_color_option ${text.primary}
+fish_color_quote ${text.primary}
+fish_color_operator ${intent.structure}
+fish_color_redirection ${intent.structure} --bold
+fish_color_end ${intent.structure}
+fish_color_escape ${intent.info} --bold
+fish_color_comment ${text.faint}
+fish_color_cwd ${intent.info}
+fish_color_cwd_root ${intent.danger}
+fish_color_autosuggestion ${text.faint}
+fish_color_history_current --bold
+fish_color_host ${text.primary}
+fish_color_host_remote ${intent.structure}
+fish_color_cancel --reverse
+fish_color_status ${intent.danger}
+fish_color_user ${intent.success}
+fish_color_valid_path ${text.primary} --underline
+fish_color_search_match ${text.primary} --bold --background=${bg.highlight}
+fish_color_selection ${text.primary} --bold --background=${bg.selection}
+
+fish_pager_color_completion ${text.primary}
+fish_pager_color_prefix ${text.primary} --bold --underline
+fish_pager_color_description ${text.primary} --italics
+fish_pager_color_selected_background --background=${bg.surface}
+fish_pager_color_selected_completion ${text.primary}
+fish_pager_color_selected_description ${text.faint}
+fish_pager_color_selected_prefix ${text.primary} --bold
+fish_pager_color_progress ${intent.warning} --bold --background=${bg.surface}
+`.replace(/#([0-9A-F]{6})/g, '$1');
+
 const starship = String.raw`format = "$username$hostname$directory$git_branch$git_state$git_status$cmd_duration$line_break$python$character"
 scan_timeout = 100
 
@@ -122,6 +157,7 @@ if (args.length && args.join(' ') !== '--check') throw Error('Usage: node build.
 for (const [file, content] of [
   [`ghostty/themes/${id}`, ghostty],
   [`wezterm/colors/${id}.toml`, wezterm],
+  [`fish/themes/${id}.theme`, fish],
   [`starship/${id}.toml`, starship],
   ['preview.svg', preview],
 ]) {

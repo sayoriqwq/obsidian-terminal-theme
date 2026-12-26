@@ -4,7 +4,7 @@
 
 ![Obsidian 的提示符、命令行高亮示例与两排 ANSI 色表](preview.svg)
 
-上图的双行提示符来自可选的 [Starship 预设](#starship-可选预设)。命令高亮、有效路径下划线和重定向加粗由 Shell 控制。
+上图的命令高亮、路径下划线和重定向加粗来自 [Fish 高亮](#fish-可选高亮)，双行提示符来自 [Starship 预设](#starship-可选预设)。两者可以独立选用。
 
 ## 安装终端主题
 
@@ -26,6 +26,19 @@ cd obsidian-terminal-theme
 | [Ghostty](https://ghostty.org/docs/features/theme) | [ghostty/themes/sayoriqwq-obsidian](ghostty/themes/sayoriqwq-obsidian) | 在配置中设置 `theme = sayoriqwq-obsidian` |
 
 升级前先比较已有文件，保留自己的修改。卸载时先切回原主题，再移除对应的主题文件。使用 Home Manager 时由它管理这两个文件。
+
+## Fish 可选高亮
+
+[Fish 主题文件](fish/themes/sayoriqwq-obsidian.theme) 包含 24 项命令行高亮和 8 项补全样式。安装后在 Fish 中试用。
+
+```fish
+./install fish
+fish_config theme choose sayoriqwq-obsidian
+```
+
+在仓库目录输入 `cat README.md > /dev/null`，先别按回车。有效路径 `README.md` 会带下划线，重定向符号 `>` 会加粗。按 Ctrl+C 清空输入，再输入 `cat` 和一个空格，按 Tab 查看补全。
+
+选择只对当前会话生效。要长期使用，把第二行加入 `config.fish`。安装器只复制主题文件，不修改启动配置、按键或函数。
 
 ## Starship 可选预设
 
@@ -70,7 +83,13 @@ inputs.obsidian = {
 };
 ```
 
-把 `(inputs.obsidian + "/home.nix")` 加到 Home Manager 的 `modules` 或 `imports` 列表。该模块保留现有的 Starship 配置。若已启用 `programs.starship`，可以单独采用完整预设。
+把 `(inputs.obsidian + "/home.nix")` 加到 Home Manager 的 `modules` 或 `imports` 列表。该模块保留现有的 Fish 和 Starship 配置。已启用相应程序时，可单独选用以下配置。
+
+```nix
+xdg.configFile."fish/themes/sayoriqwq-obsidian.theme".source =
+  inputs.obsidian + "/fish/themes/sayoriqwq-obsidian.theme";
+programs.fish.interactiveShellInit = "fish_config theme choose sayoriqwq-obsidian";
+```
 
 ```nix
 programs.starship.settings = builtins.fromTOML (
@@ -82,7 +101,7 @@ programs.starship.settings = builtins.fromTOML (
 
 ## 维护配色
 
-修改 [theme.json](theme.json) 后，运行 `node build.mjs` 更新两款终端主题、Starship 预设和预览。`node build.mjs --check` 检查生成结果是否一致。
+修改 [theme.json](theme.json) 后，运行 `node build.mjs` 更新两款终端主题、Fish 高亮、Starship 预设和预览。`node build.mjs --check` 检查生成结果是否一致。
 
 - `text` 控制正文、次要文字、说明和弱提示。`bg` 分开补全菜单、搜索匹配和选区。
 - `intent` 中的危险、成功、警告、信息、强调和结构依次对应 ANSI 1–6。警告使用沙金色，亮黄与亮白分开。

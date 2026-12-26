@@ -3,7 +3,7 @@ const fs = require('node:fs');
 const os = require('node:os');
 const path = require('node:path');
 
-const usage = 'Usage: ./install [--dry-run] [wezterm] [ghostty] [starship]';
+const usage = 'Usage: ./install [--dry-run] [wezterm] [ghostty] [fish] [starship]';
 const args = process.argv.slice(2);
 if (args.includes('--help')) {
   console.log(usage);
@@ -16,6 +16,7 @@ const root = process.env.XDG_CONFIG_HOME || path.join(os.homedir(), '.config');
 const files = new Map([
   ['wezterm', 'wezterm/colors/sayoriqwq-obsidian.toml'],
   ['ghostty', 'ghostty/themes/sayoriqwq-obsidian'],
+  ['fish', 'fish/themes/sayoriqwq-obsidian.theme'],
   ['starship', 'starship/sayoriqwq-obsidian.toml'],
 ]);
 if (!path.isAbsolute(root) || [...apps].some(app => !files.has(app))) {
@@ -48,4 +49,5 @@ for (const [src, dest] of missing) {
 }
 if (apps.has('wezterm')) console.log('WezTerm: config.color_scheme = "sayoriqwq-obsidian"');
 if (apps.has('ghostty')) console.log('Ghostty: theme = sayoriqwq-obsidian');
+if (apps.has('fish')) console.log('Fish: fish_config theme choose sayoriqwq-obsidian');
 if (apps.has('starship')) console.log('Starship: set STARSHIP_CONFIG to', path.join(root, files.get('starship')));
