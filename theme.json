@@ -1,0 +1,35 @@
+{
+  "id": "sayoriqwq-obsidian",
+  "background": "#121212",
+  "cursor": "#5FAFFF",
+  "tokens": {
+    "text": {
+      "primary": "#E0E0E0",
+      "muted": "#D0D0D0",
+      "subtle": "#BDBDBD",
+      "faint": "#454545"
+    },
+    "intent": {
+      "success": "#81C784",
+      "danger": "#CF6679",
+      "warning": "#D4A373",
+      "info": "#64B5F6",
+      "structure": "#76C1E1",
+      "accent": "#A291B5"
+    },
+    "bg": {
+      "surface": "#1E1E1E",
+      "highlight": "#252525",
+      "selection": "#2C3E50"
+    }
+  },
+  "bright": {
+    "red": "#FF8A80",
+    "green": "#B9F6CA",
+    "yellow": "#E6C280",
+    "blue": "#82B1FF",
+    "magenta": "#C1B1D1",
+    "cyan": "#99D6EA",
+    "white": "#FFFFFF"
+  }
+}

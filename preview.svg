@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 230" role="img" aria-labelledby="title">
+  <title id="title">Obsidian · Shell 高亮示意与 ANSI 0–15 色表</title>
+  <rect width="680" height="230" rx="12" fill="#121212"/>
+  <g font-family="Menlo, Consolas, monospace" font-size="19">
+    <text x="32" y="46" fill="#BDBDBD">~/</text>
+    <text x="55" y="46" fill="#64B5F6">obsidian-terminal-theme</text>
+    <text x="334" y="46" fill="#A291B5">main</text>
+    <text x="32" y="80" fill="#A291B5">❯</text>
+    <text x="55" y="80" fill="#81C784">cat</text>
+    <text x="101" y="80" fill="#E0E0E0">README.md</text>
+    <path d="M101 84h103" stroke="#E0E0E0"/>
+    <text x="216" y="80" fill="#76C1E1" font-weight="bold">&gt;log</text>
+    <text x="32" y="115" fill="#81C784">success</text>
+    <text x="136" y="115" fill="#D4A373">warning</text>
+    <text x="240" y="115" fill="#CF6679">error</text>
+    <text x="320" y="115" fill="#64B5F6">info</text>
+  </g>
+  <rect x="22" y="132" width="636" height="84" rx="8" fill="#252525"/>
+  <rect x="32" y="142" width="70" height="28" rx="4" fill="#121212"/>
+  <rect x="110" y="142" width="70" height="28" rx="4" fill="#CF6679"/>
+  <rect x="188" y="142" width="70" height="28" rx="4" fill="#81C784"/>
+  <rect x="266" y="142" width="70" height="28" rx="4" fill="#D4A373"/>
+  <rect x="344" y="142" width="70" height="28" rx="4" fill="#64B5F6"/>
+  <rect x="422" y="142" width="70" height="28" rx="4" fill="#A291B5"/>
+  <rect x="500" y="142" width="70" height="28" rx="4" fill="#76C1E1"/>
+  <rect x="578" y="142" width="70" height="28" rx="4" fill="#D0D0D0"/>
+  <rect x="32" y="178" width="70" height="28" rx="4" fill="#454545"/>
+  <rect x="110" y="178" width="70" height="28" rx="4" fill="#FF8A80"/>
+  <rect x="188" y="178" width="70" height="28" rx="4" fill="#B9F6CA"/>
+  <rect x="266" y="178" width="70" height="28" rx="4" fill="#E6C280"/>
+  <rect x="344" y="178" width="70" height="28" rx="4" fill="#82B1FF"/>
+  <rect x="422" y="178" width="70" height="28" rx="4" fill="#C1B1D1"/>
+  <rect x="500" y="178" width="70" height="28" rx="4" fill="#99D6EA"/>
+  <rect x="578" y="178" width="70" height="28" rx="4" fill="#FFFFFF"/>
+</svg>
