@@ -43,6 +43,55 @@ ansi = ${JSON.stringify(ansi)}
 brights = ${JSON.stringify(brights)}
 `;
 
+const starship = String.raw`format = "$username$hostname$directory$git_branch$git_state$git_status$cmd_duration$line_break$python$character"
+scan_timeout = 100
+
+[character]
+error_symbol = "[❯](${intent.danger})"
+success_symbol = "[❯](${intent.accent})"
+vimcmd_symbol = "[❮](${intent.success})"
+
+[cmd_duration]
+format = "[$duration]($style) "
+style = "${intent.warning}"
+
+[directory]
+before_repo_root_style = "${text.subtle}"
+format = "[$read_only]($read_only_style)[$before_root_path]($before_repo_root_style)[$repo_root]($repo_root_style)[$path]($style) "
+read_only = " 🔒"
+read_only_style = "${intent.danger}"
+repo_root_style = "${intent.info}"
+style = "${intent.info}"
+truncate_to_repo = false
+truncation_length = 3
+truncation_symbol = "…/"
+
+[git_branch]
+format = "[$branch]($style)"
+style = "${intent.accent}"
+
+[git_state]
+format = '\([$state( $progress_current/$progress_total)]($style)\) '
+style = "${text.faint}"
+
+[git_status]
+conflicted = "!"
+deleted = "✘"
+format = "[[(*$conflicted$untracked$modified$staged$renamed$deleted)](${intent.warning}) ($ahead_behind$stashed)]($style)"
+modified = "*"
+renamed = "»"
+staged = "+"
+stashed = "≡"
+style = "${intent.structure}"
+untracked = "?"
+
+[python]
+detect_extensions = []
+detect_files = []
+format = "[$virtualenv]($style) "
+style = "${text.faint}"
+`;
+
 const swatches = palette.map((color, i) =>
   `  <rect x="${32 + i % 8 * 78}" y="${142 + Math.floor(i / 8) * 36}" width="70" height="28" rx="4" fill="${color}"/>`
 ).join('\n');
@@ -73,6 +122,7 @@ if (args.length && args.join(' ') !== '--check') throw Error('Usage: node build.
 for (const [file, content] of [
   [`ghostty/themes/${id}`, ghostty],
   [`wezterm/colors/${id}.toml`, wezterm],
+  [`starship/${id}.toml`, starship],
   ['preview.svg', preview],
 ]) {
   const path = new URL(file, import.meta.url);
